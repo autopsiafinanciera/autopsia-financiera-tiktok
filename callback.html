@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Autorización - Autopsia Financiera</title>
+</head>
+<body style="font-family: sans-serif; max-width: 700px; margin: 40px auto; padding: 0 16px;">
+  <h1>Código de autorización</h1>
+  <p id="status">Esperando código...</p>
+  <pre id="code" style="background: #f4f4f4; padding: 12px; overflow-x: auto;"></pre>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const err = params.get("error");
+    const status = document.getElementById("status");
+    const out = document.getElementById("code");
+    if (code) {
+      status.textContent = "Copia este código y pásalo a tu script local:";
+      out.textContent = code;
+    } else if (err) {
+      status.textContent = "Error: " + (params.get("error_description") || err);
+    }
+  </script>
+</body>
+</html>
